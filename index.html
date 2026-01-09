@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espectro de Sonido</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Espectro de Sonido</h2>
+            <p class="subtitle">Panel de control</p>
+
+            <div class="controls">
+                <!-- Local File Upload -->
+                <label for="fileInput" class="custom-file-upload">
+                    Cargar Archivo
+                </label>
+                <input type="file" id="fileInput" accept="audio/*">
+
+                <!-- Visual Mode Selector -->
+                <div class="mode-selector">
+                    <label>Modo Visual:</label>
+                    <select id="visualMode">
+                        <option value="bars">Barras</option>
+                        <option value="circular">Circular</option>
+                        <option value="wave">Onda</option>
+                    </select>
+                </div>
+
+                <audio id="audio" controls></audio>
+
+                <!-- Music Library Section -->
+                <div class="library-section">
+                    <h3>Librería Musical</h3>
+                    <ul id="musicList">
+                        <!-- Songs will be loaded here -->
+                        <li>Cargando canciones...</li>
+                    </ul>
+                </div>
+
+                <div class="instructions">
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <canvas id="canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Player Bar -->
+    <div class="player-bar">
+        <div class="song-info">
+            <span id="currentSongTitle">Selecciona una canción</span>
+        </div>
+
+        <div class="player-center">
+            <div class="buttons">
+                <button id="prevBtn" title="Anterior">&#9664;</button>
+                <button id="stopBtn" title="Detener">&#9724;</button>
+                <button id="playBtn" class="play-main" title="Reproducir/Pausar">&#9658;</button>
+                <button id="nextBtn" title="Siguiente">&#9654;</button>
+            </div>
+            <div class="progress-container">
+                <input type="range" id="progressBar" value="0" min="0" max="100">
+            </div>
+        </div>
+
+        <div class="volume-controls">
+            <!-- Placeholder for future volume if needed, keeps layout balanced -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
